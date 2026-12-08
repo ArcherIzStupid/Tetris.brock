@@ -1,0 +1,335 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3FE0435C3087EE8E00EAAB36 /* libsfml-window.3.1.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FD23A5830865709007768F0 /* libsfml-window.3.1.0.dylib */; };
+		3FE0435D3087EE9D00EAAB36 /* libsfml-system.3.1.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FD23A5A30865734007768F0 /* libsfml-system.3.1.0.dylib */; };
+		3FE0435E3087EEAF00EAAB36 /* libsfml-network.3.1.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FD23A5C30865745007768F0 /* libsfml-network.3.1.0.dylib */; };
+		3FE043603087EEC200EAAB36 /* libsfml-graphics.3.1.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FE0435F3087EEC200EAAB36 /* libsfml-graphics.3.1.0.dylib */; };
+		3FE043623087EECF00EAAB36 /* libsfml-audio.3.1.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FE043613087EECF00EAAB36 /* libsfml-audio.3.1.0.dylib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3FD23A4B308654C5007768F0 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		3FD23A4D308654C5007768F0 /* Tetris */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = Tetris; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FD23A5830865709007768F0 /* libsfml-window.3.1.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libsfml-window.3.1.0.dylib"; path = "../SFML-3.1.0/lib/libsfml-window.3.1.0.dylib"; sourceTree = "<group>"; };
+		3FD23A5A30865734007768F0 /* libsfml-system.3.1.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libsfml-system.3.1.0.dylib"; path = "../SFML-3.1.0/lib/libsfml-system.3.1.0.dylib"; sourceTree = "<group>"; };
+		3FD23A5C30865745007768F0 /* libsfml-network.3.1.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libsfml-network.3.1.0.dylib"; path = "../SFML-3.1.0/lib/libsfml-network.3.1.0.dylib"; sourceTree = "<group>"; };
+		3FE0435F3087EEC200EAAB36 /* libsfml-graphics.3.1.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libsfml-graphics.3.1.0.dylib"; path = "../SFML-3.1.0/lib/libsfml-graphics.3.1.0.dylib"; sourceTree = "<group>"; };
+		3FE043613087EECF00EAAB36 /* libsfml-audio.3.1.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libsfml-audio.3.1.0.dylib"; path = "../SFML-3.1.0/lib/libsfml-audio.3.1.0.dylib"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3FD23A4F308654C5007768F0 /* Tetris */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tetris;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3FD23A4A308654C5007768F0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FE043623087EECF00EAAB36 /* libsfml-audio.3.1.0.dylib in Frameworks */,
+				3FE043603087EEC200EAAB36 /* libsfml-graphics.3.1.0.dylib in Frameworks */,
+				3FE0435E3087EEAF00EAAB36 /* libsfml-network.3.1.0.dylib in Frameworks */,
+				3FE0435D3087EE9D00EAAB36 /* libsfml-system.3.1.0.dylib in Frameworks */,
+				3FE0435C3087EE8E00EAAB36 /* libsfml-window.3.1.0.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3FD23A44308654C5007768F0 = {
+			isa = PBXGroup;
+			children = (
+				3FD23A4F308654C5007768F0 /* Tetris */,
+				3FD23A5730865708007768F0 /* Frameworks */,
+				3FD23A4E308654C5007768F0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3FD23A4E308654C5007768F0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3FD23A4D308654C5007768F0 /* Tetris */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3FD23A5730865708007768F0 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3FE043613087EECF00EAAB36 /* libsfml-audio.3.1.0.dylib */,
+				3FE0435F3087EEC200EAAB36 /* libsfml-graphics.3.1.0.dylib */,
+				3FD23A5C30865745007768F0 /* libsfml-network.3.1.0.dylib */,
+				3FD23A5A30865734007768F0 /* libsfml-system.3.1.0.dylib */,
+				3FD23A5830865709007768F0 /* libsfml-window.3.1.0.dylib */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3FD23A4C308654C5007768F0 /* Tetris */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FD23A54308654C5007768F0 /* Build configuration list for PBXNativeTarget "Tetris" */;
+			buildPhases = (
+				3FD23A49308654C5007768F0 /* Sources */,
+				3FD23A4A308654C5007768F0 /* Frameworks */,
+				3FD23A4B308654C5007768F0 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3FD23A4F308654C5007768F0 /* Tetris */,
+			);
+			name = Tetris;
+			packageProductDependencies = (
+			);
+			productName = Tetris;
+			productReference = 3FD23A4D308654C5007768F0 /* Tetris */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3FD23A45308654C5007768F0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					3FD23A4C308654C5007768F0 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 3FD23A48308654C5007768F0 /* Build configuration list for PBXProject "Tetris" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3FD23A44308654C5007768F0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3FD23A4E308654C5007768F0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3FD23A4C308654C5007768F0 /* Tetris */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3FD23A49308654C5007768F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3FD23A52308654C5007768F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		3FD23A53308654C5007768F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		3FD23A55308654C5007768F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				HEADER_SEARCH_PATHS = "\"/Users/student/Archer/C++/SFML-3.1.0/include\"";
+				LD_RUNPATH_SEARCH_PATHS = "\"/Users/student/Archer/C++/SFML-3.1.0/lib\"";
+				LIBRARY_SEARCH_PATHS = "\"/Users/student/Archer/C++/SFML-3.1.0/lib\"";
+				OTHER_LDFLAGS = (
+					"-lsfml-graphics",
+					"-lsfml-window",
+					"-lsfml-audio",
+					"-lsfml-system",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		3FD23A56308654C5007768F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				HEADER_SEARCH_PATHS = "\"/Users/student/Archer/C++/SFML-3.1.0/include\"";
+				LD_RUNPATH_SEARCH_PATHS = "\"/Users/student/Archer/C++/SFML-3.1.0/lib\"";
+				LIBRARY_SEARCH_PATHS = "\"/Users/student/Archer/C++/SFML-3.1.0/lib\"";
+				OTHER_LDFLAGS = (
+					"-lsfml-graphics",
+					"-lsfml-window",
+					"-lsfml-audio",
+					"-lsfml-system",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3FD23A48308654C5007768F0 /* Build configuration list for PBXProject "Tetris" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FD23A52308654C5007768F0 /* Debug */,
+				3FD23A53308654C5007768F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3FD23A54308654C5007768F0 /* Build configuration list for PBXNativeTarget "Tetris" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FD23A55308654C5007768F0 /* Debug */,
+				3FD23A56308654C5007768F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3FD23A45308654C5007768F0 /* Project object */;
+}
