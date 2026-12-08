@@ -7,6 +7,8 @@
 #include <string>
 #include <cmath>
 #include <cstring>
+#include <optional>
+#include <algorithm>
 
 enum class GameState {
     TITLE,
@@ -14,12 +16,20 @@ enum class GameState {
     GAME_OVER
 };
 
-// Configuration constants matching NES Tetris (at 60 FPS)
-const float DAS_DELAY = 16.0f / 60.0f;  // ~0.266 seconds
-const float DAS_SPEED = 6.0f / 60.0f;   // ~0.100 seconds
+// Configurable DAS / ARR settings (initialized near NES Tetris 60 FPS defaults)
+float dasDelayMs = 270.0f; // ~16 frames at 60fps
+float dasSpeedMs = 100.0f; // ~6 frames at 60fps
+bool showAnimations = true;
 
-bool leftHeld = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A);
-bool rightHeld = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D);
+// Configurable Key Bindings
+sf::Keyboard::Key keyMoveLeft  = sf::Keyboard::Key::A;
+sf::Keyboard::Key keyMoveRight = sf::Keyboard::Key::D;
+sf::Keyboard::Key keySoftDrop  = sf::Keyboard::Key::Space;
+sf::Keyboard::Key keyRotateCCW = sf::Keyboard::Key::Left;
+sf::Keyboard::Key keyRotateCW  = sf::Keyboard::Key::Right;
+
+bool leftHeld = false;
+bool rightHeld = false;
 
 // State variables
 sf::Keyboard::Key activeDirection = sf::Keyboard::Key::Unknown;
@@ -49,6 +59,59 @@ const sf::Color pieceColors[] = {
     sf::Color::Cyan, sf::Color::Red, sf::Color::Green, sf::Color::Magenta,
     sf::Color{255, 165, 0}, sf::Color::Blue, sf::Color::Yellow
 };
+
+// Helper to convert SFML 3 Key enum to readable string for the Settings UI
+std::string keyToString(sf::Keyboard::Key key) {
+    switch (key) {
+        case sf::Keyboard::Key::A: return "A";
+        case sf::Keyboard::Key::B: return "B";
+        case sf::Keyboard::Key::C: return "C";
+        case sf::Keyboard::Key::D: return "D";
+        case sf::Keyboard::Key::E: return "E";
+        case sf::Keyboard::Key::F: return "F";
+        case sf::Keyboard::Key::G: return "G";
+        case sf::Keyboard::Key::H: return "H";
+        case sf::Keyboard::Key::I: return "I";
+        case sf::Keyboard::Key::J: return "J";
+        case sf::Keyboard::Key::K: return "K";
+        case sf::Keyboard::Key::L: return "L";
+        case sf::Keyboard::Key::M: return "M";
+        case sf::Keyboard::Key::N: return "N";
+        case sf::Keyboard::Key::O: return "O";
+        case sf::Keyboard::Key::P: return "P";
+        case sf::Keyboard::Key::Q: return "Q";
+        case sf::Keyboard::Key::R: return "R";
+        case sf::Keyboard::Key::S: return "S";
+        case sf::Keyboard::Key::T: return "T";
+        case sf::Keyboard::Key::U: return "U";
+        case sf::Keyboard::Key::V: return "V";
+        case sf::Keyboard::Key::W: return "W";
+        case sf::Keyboard::Key::X: return "X";
+        case sf::Keyboard::Key::Y: return "Y";
+        case sf::Keyboard::Key::Z: return "Z";
+        case sf::Keyboard::Key::Num0: return "0";
+        case sf::Keyboard::Key::Num1: return "1";
+        case sf::Keyboard::Key::Num2: return "2";
+        case sf::Keyboard::Key::Num3: return "3";
+        case sf::Keyboard::Key::Num4: return "4";
+        case sf::Keyboard::Key::Num5: return "5";
+        case sf::Keyboard::Key::Num6: return "6";
+        case sf::Keyboard::Key::Num7: return "7";
+        case sf::Keyboard::Key::Num8: return "8";
+        case sf::Keyboard::Key::Num9: return "9";
+        case sf::Keyboard::Key::Left: return "LEFT";
+        case sf::Keyboard::Key::Right: return "RIGHT";
+        case sf::Keyboard::Key::Up: return "UP";
+        case sf::Keyboard::Key::Down: return "DOWN";
+        case sf::Keyboard::Key::Space: return "SPACE";
+        case sf::Keyboard::Key::LShift: return "L-SHIFT";
+        case sf::Keyboard::Key::RShift: return "R-SHIFT";
+        case sf::Keyboard::Key::LControl: return "L-CTRL";
+        case sf::Keyboard::Key::RControl: return "R-CTRL";
+        case sf::Keyboard::Key::Tab: return "TAB";
+        default: return "KEY " + std::to_string(static_cast<int>(key));
+    }
+}
 
 class Tetromino;
 bool checkCollision(const Tetromino& piece, sf::Vector2i nextPos, const int matrix[GRID_HEIGHT][GRID_WIDTH]);
@@ -201,10 +264,10 @@ void updateInput(float dt, sf::Vector2i& currentPiecePos, const Tetromino& curre
     sf::Vector2i moveDir(0, 0);
 
     if (leftHeld && !rightHeld) {
-        currentHeldKey = sf::Keyboard::Key::A;
+        currentHeldKey = keyMoveLeft;
         moveDir = sf::Vector2i(-1, 0);
     } else if (rightHeld && !leftHeld) {
-        currentHeldKey = sf::Keyboard::Key::D;
+        currentHeldKey = keyMoveRight;
         moveDir = sf::Vector2i(1, 0);
     }
 
@@ -216,86 +279,75 @@ void updateInput(float dt, sf::Vector2i& currentPiecePos, const Tetromino& curre
         isDasCharged = false;
     }
 
+    float dasDelaySec = dasDelayMs / 1000.0f;
+    float dasSpeedSec = dasSpeedMs / 1000.0f;
+
     if (activeDirection != sf::Keyboard::Key::Unknown) {
-        if (!isInitialTapHandled) {
-            sf::Vector2i nextPos = currentPiecePos + moveDir;
-            if (!checkCollision(currentPiece, nextPos, boardGrid)) {
-                currentPiecePos = nextPos;
-            }
-            isInitialTapHandled = true;
-            dasTimer = 0.0f;
-        }
-        else {
-            dasTimer += dt;
-
-            if (!isDasCharged) {
-                // Wait for the initial 16-frame hold delay
-                if (dasTimer >= DAS_DELAY) {
-                    sf::Vector2i nextPos = currentPiecePos + moveDir;
-                    if (!checkCollision(currentPiece, nextPos, boardGrid)) {
-                        currentPiecePos = nextPos;
-                    }
-                    isDasCharged = true;
-                    dasTimer -= DAS_DELAY; // Keep leftover frame time for smooth speed
-                }
-            }
-            else {
-                // Repeat every 6 frames while held
-                while (dasTimer >= DAS_SPEED) {
-                    sf::Vector2i nextPos = currentPiecePos + moveDir;
-                    if (!checkCollision(currentPiece, nextPos, boardGrid)) {
-                        currentPiecePos = nextPos;
-                    }
-                    dasTimer -= DAS_SPEED;
-                }
-            }
-        }
+    if (!isInitialTapHandled) {
+    sf::Vector2i nextPos = currentPiecePos + moveDir;
+    if (!checkCollision(currentPiece, nextPos, boardGrid)) {
+    currentPiecePos = nextPos;
     }
-}
-
-int main()
-{
+    isInitialTapHandled = true;
+    dasTimer = 0.0f;
+    }
+    else {
+    dasTimer += dt;
+    if (!isDasCharged) {
+    if (dasTimer >= dasDelaySec) {
+    sf::Vector2i nextPos = currentPiecePos + moveDir;
+    if (!checkCollision(currentPiece, nextPos, boardGrid)) {
+    currentPiecePos = nextPos;
+    }
+    isDasCharged = true;
+    dasTimer -= dasDelaySec;
+    }
+    }
+    else {
+    while (dasTimer >= dasSpeedSec) {
+    sf::Vector2i nextPos = currentPiecePos + moveDir;
+    if (!checkCollision(currentPiece, nextPos, boardGrid)) {
+    currentPiecePos = nextPos;
+    }
+    dasTimer -= dasSpeedSec;
+    }
+    }
+    }
+    }
+    }
+    int main()
+    {
     unsigned int screenWidth = 740;
-    unsigned int screenHight = 740;
-
+    unsigned int screenHeight = 740;
     // Load assets once
     sf::Texture backgroundTexture;
     if (!backgroundTexture.loadFromFile("/Users/student/Archer/C++/Tetris/Background.jpg.png")) {
-        std::cout << "Error: Could not load image file!" << std::endl;
-        return -1;
+    std::cout << "Error: Could not load image file!" << std::endl;
+    return -1;
     }
-
     sf::Font font;
     if (!font.openFromFile("/Users/student/Archer/C++/Tetris/arial/ARIAL.TTF")) {
-        std::cout << "Error: Could not load font file! Text will not render.\n";
+    std::cout << "Error: Could not load font file! Text will not render.\n";
     }
-
-    srand(static_cast<unsigned int>(time(0)));
-
+    srand(static_cast<int>(time(0)));
     // Window stays open across Title, Playing, and Game Over states
-    sf::RenderWindow window(sf::VideoMode({screenWidth, screenHight}), "Tetris.brock");
+    sf::RenderWindow window(sf::VideoMode({screenWidth, screenHeight}), "Tetris.brock");
     sf::Sprite background(backgroundTexture);
     window.requestFocus();
-
     GameState currentState = GameState::TITLE;
     int selectedStartLevel = 0;
-
     float tileWidth = static_cast<float>(screenWidth) / 20.f;
-    float tileHeight = static_cast<float>(screenHight) / 20.f;
-
+    float tileHeight = static_cast<float>(screenHeight) / 20.f;
     float startX = 5.f * tileWidth;
     float endX = 15.f * tileWidth;
     float startY = 0.f;
     float endY = 20.f * tileHeight;
-
     int boardGrid[GRID_HEIGHT][GRID_WIDTH] = { 0 };
-
-    std::list<float> dropSpeeds = {
-        48/60.f, 43/60.f, 38/60.f, 33/60.f, 28/60.f, 23/60.f, 18/60.f, 13/60.f, 8/60.f, 6/60.f, 5/60.f,
-        5/60.f,  5/60.f,  4/60.f,  4/60.f,  4/60.f,  3/60.f,  3/60.f,  3/60.f,  2/60.f,  2/60.f,
-        2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  1/60.f
+    std::list dropSpeeds = {
+    48/60.f, 43/60.f, 38/60.f, 33/60.f, 28/60.f, 23/60.f, 18/60.f, 13/60.f, 8/60.f, 6/60.f, 5/60.f,
+    5/60.f,  5/60.f,  4/60.f,  4/60.f,  4/60.f,  3/60.f,  3/60.f,  3/60.f,  2/60.f,  2/60.f,
+    2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  2/60.f,  1/60.f
     };
-
     int score = 0;
     int totalLinesCleared = 0;
     int level = 0;
@@ -412,6 +464,22 @@ int main()
     sf::Text titleOptionText(font, "  TITLE", 24);
     titleOptionText.setFillColor(sf::Color::White);
     titleOptionText.setPosition({startX + tileWidth * 2.5f, tileHeight * 13.5f});
+    // --- SETTINGS MENU SETUP ---
+    bool settings = false;
+    int settingsOption = 0; // 0: DAS, 1: ARR, 2: Animations, 3-7: Keybinds, 8: Back
+    bool isRebindingKey = false;
+    sf::RectangleShape settingsWindow({tileWidth * 13.f, tileHeight * 15.f});
+    settingsWindow.setPosition({tileWidth * 3.5f, tileHeight * 2.5f});
+    settingsWindow.setFillColor(sf::Color(0, 0, 0, 235));
+    settingsWindow.setOutlineColor(sf::Color::Cyan);
+    settingsWindow.setOutlineThickness(3.f);
+    sf::Text settingsTitleText(font, "SETTINGS", 34);
+    settingsTitleText.setFillColor(sf::Color::Cyan);
+    settingsTitleText.setPosition({tileWidth * 7.2f, tileHeight * 3.1f});
+    sf::Text settingsHintText(font, "ARROWS: ADJUST/NAV | ENTER: SELECT | ESC: BACK", 14);
+    settingsHintText.setFillColor(sf::Color(180, 180, 180));
+    settingsHintText.setPosition({tileWidth * 4.3f, tileHeight * 16.4f});
+    sf::Text settingsItemText(font, "", 20);
     float flashTimer = 20.f / 60.f;
     float flashTime = 0.f;
     // Helper lambda to initialize/reset a fresh game
@@ -435,6 +503,8 @@ int main()
     isClearingLines = false;
     clearingRows.clear();
     isPaused = false;
+    settings = false;
+    isRebindingKey = false;
     flashTime = 0.f;
     currentPiece.spawn(rand() % 7);
     currentPiecePos = sf::Vector2i(3, 0);
@@ -455,108 +525,160 @@ int main()
     currentState = GameState::GAME_OVER;
     }
     };
-    while (window.isOpen())
-    {
-    float timeDelta = gameClock.restart().asSeconds();
-    while (const std::optionalsf::Event event = window.pollEvent())
-    {
+    // Helper lambda to award points and advance pieces after line clear
+    auto finalizeLineClear = & {
+    int linesCleared = static_cast(clearingRows.size());
+    collapseLines(boardGrid, clearingRows);
+    totalLinesCleared += linesCleared;
+    const int linePoints[] = {0, 40, 100, 300, 1200};
+    if (linesCleared >= 1 && linesCleared <= 4) {
+    score += linePoints[linesCleared] * (level + 1);
+    }
+    int calculatedLevel = totalLinesCleared / 10;
+    if (calculatedLevel > startingLevel) {
+    level = calculatedLevel;
+    dropSpeed = (level > 29) ? (1.f / 60.f) : *std::next(dropSpeeds.begin(), level);
+    }
+    scoreValueText.setString(std::to_string(score));
+    levelValueText.setString(std::to_string(level));
+    linesValueText.setString(std::to_string(totalLinesCleared));
+    clearingRows.clear();
+    isClearingLines = false;
+    dropTimer = 0.f;
+    lockTimer = 0.f;
+    spawnNextAndCheckGameOver();
+    };
+    // --- 1. EVENT HANDLING ---
+    auto handleEvents = & {
+    while (const std::optionalsf::Event event = window.pollEvent()) {
     if (event->issf::Event::Closed()) {
     window.close();
-    return 0;
+    return;
     }
-    // Automatically pause if window loses focus during active play
     if (event->issf::Event::FocusLost() && currentState == GameState::PLAYING) {
     isPaused = true;
+    settings = false;
+    isRebindingKey = false;
     pauseSelection = 0;
-    leftHeld = false;
-    rightHeld = false;
-    spaceHeld = false;
+    leftHeld = rightHeld = spaceHeld = false;
     }
-    if (window.hasFocus()) {
+    if (!window.hasFocus()) continue;
     if (const auto* keyPressed = event->getIfsf::Event::KeyPressed()) {
-    // --- 1. TITLE SCREEN INPUT ---
-    if (currentState == GameState::TITLE) {
+    switch (currentState) {
+    case GameState::TITLE:
     if (keyPressed->code == sf::Keyboard::Key::Left || keyPressed->code == sf::Keyboard::Key::A) {
     selectedStartLevel = (selectedStartLevel > 0) ? selectedStartLevel - 1 : 19;
     levelSelectText.setString("START LEVEL: < " + std::to_string(selectedStartLevel) + " >");
-    }
-    else if (keyPressed->code == sf::Keyboard::Key::Right || keyPressed->code == sf::Keyboard::Key::D) {
+    } else if (keyPressed->code == sf::Keyboard::Key::Right || keyPressed->code == sf::Keyboard::Key::D) {
     selectedStartLevel = (selectedStartLevel < 19) ? selectedStartLevel + 1 : 0;
     levelSelectText.setString("START LEVEL: < " + std::to_string(selectedStartLevel) + " >");
-    }
-    else if (keyPressed->code == sf::Keyboard::Key::Enter) {
+    } else if (keyPressed->code == sf::Keyboard::Key::Enter) {
     startNewGame(selectedStartLevel);
     }
-    }
-    // --- 2. GAME OVER INPUT ---
-    else if (currentState == GameState::GAME_OVER) {
+    break;
+    case GameState::GAME_OVER:
     if (keyPressed->code == sf::Keyboard::Key::Enter) {
     currentState = GameState::TITLE;
     }
+    break;
+    case GameState::PLAYING:
+    // --- SETTINGS SUBMENU INPUT ---
+    if (isPaused && settings) {
+    if (isRebindingKey) {
+    if (keyPressed->code != sf::Keyboard::Key::Escape && keyPressed->code != sf::Keyboard::Key::Enter) {
+    if (settingsOption == 3) keyMoveLeft = keyPressed->code;
+    else if (settingsOption == 4) keyMoveRight = keyPressed->code;
+    else if (settingsOption == 5) keySoftDrop = keyPressed->code;
+    else if (settingsOption == 6) keyRotateCW = keyPressed->code;
+    else if (settingsOption == 7) keyRotateCCW = keyPressed->code;
     }
-    // --- 3. PLAYING INPUT ---
-    else if (currentState == GameState::PLAYING) {
+    isRebindingKey = false;
+    } else {
     if (keyPressed->code == sf::Keyboard::Key::Escape) {
-    isPaused = !isPaused;
-    pauseSelection = 0;
-    leftHeld = false;
-    rightHeld = false;
-    spaceHeld = false;
+    settings = false;
+    } else if (keyPressed->code == sf::Keyboard::Key::Up || keyPressed->code == sf::Keyboard::Key::W) {
+    settingsOption = (settingsOption > 0) ? settingsOption - 1 : 8;
+    } else if (keyPressed->code == sf::Keyboard::Key::Down || keyPressed->code == sf::Keyboard::Key::S) {
+    settingsOption = (settingsOption < 8) ? settingsOption + 1 : 0;
+    } else if (keyPressed->code == sf::Keyboard::Key::Left || keyPressed->code == sf::Keyboard::Key::A) {
+    if (settingsOption == 0) dasDelayMs = std::max(20.0f, dasDelayMs - 10.0f);
+    else if (settingsOption == 1) dasSpeedMs = std::max(20.0f, dasSpeedMs - 10.0f);
+    else if (settingsOption == 2) showAnimations = !showAnimations;
+    } else if (keyPressed->code == sf::Keyboard::Key::Right || keyPressed->code == sf::Keyboard::Key::D) {
+    if (settingsOption == 0) dasDelayMs = std::min(500.0f, dasDelayMs + 10.0f);
+    else if (settingsOption == 1) dasSpeedMs = std::min(200.0f, dasSpeedMs + 10.0f);
+    else if (settingsOption == 2) showAnimations = !showAnimations;
+    } else if (keyPressed->code == sf::Keyboard::Key::Enter || keyPressed->code == sf::Keyboard::Key::Space) {
+    if (settingsOption == 2) {
+    showAnimations = !showAnimations;
+    } else if (settingsOption >= 3 && settingsOption <= 7) {
+    isRebindingKey = true;
+    } else if (settingsOption == 8) {
+    settings = false;
     }
-    else if (isPaused) {
+    }
+    }
+    }
+    // --- PAUSE MENU INPUT ---
+    else if (keyPressed->code == sf::Keyboard::Key::Escape) {
+    isPaused = !isPaused;
+    settings = false;
+    isRebindingKey = false;
+    pauseSelection = 0;
+    leftHeld = rightHeld = spaceHeld = false;
+    } else if (isPaused) {
     if (keyPressed->code == sf::Keyboard::Key::Up || keyPressed->code == sf::Keyboard::Key::W) {
     pauseSelection = (pauseSelection > 0) ? pauseSelection - 1 : 3;
-    }
-    else if (keyPressed->code == sf::Keyboard::Key::Down || keyPressed->code == sf::Keyboard::Key::S) {
+    } else if (keyPressed->code == sf::Keyboard::Key::Down || keyPressed->code == sf::Keyboard::Key::S) {
     pauseSelection = (pauseSelection < 3) ? pauseSelection + 1 : 0;
+    } else if (keyPressed->code == sf::Keyboard::Key::Enter || keyPressed->code == sf::Keyboard::Key::Space) {
+    if (pauseSelection == 0) isPaused = false;
+    else if (pauseSelection == 1) {
+    settings = true;
+    settingsOption = 0;
+    isRebindingKey = false;
     }
-    else if (keyPressed->code == sf::Keyboard::Key::Enter || keyPressed->code == sf::Keyboard::Key::Space) {
-    if (pauseSelection == 0) {
-    isPaused = false;
-    } else {
+    else if (pauseSelection == 2) startNewGame(startingLevel);
+    else if (pauseSelection == 3) {
     isPaused = false;
     currentState = GameState::TITLE;
     }
     }
     }
+    // --- ACTIVE GAMEPLAY INPUT ---
     else {
-    if (keyPressed->code == sf::Keyboard::Key::A) {
-    leftHeld = true;
-    }
-    else if (keyPressed->code == sf::Keyboard::Key::D) {
-    rightHeld = true;
-    }
-    else if (keyPressed->code == sf::Keyboard::Key::Space) {
-    spaceHeld = true;
-    }
-    else if (!isClearingLines && keyPressed->code == sf::Keyboard::Key::Left) {
+    if (keyPressed->code == keyMoveLeft) leftHeld = true;
+    else if (keyPressed->code == keyMoveRight) rightHeld = true;
+    else if (keyPressed->code == keySoftDrop) spaceHeld = true;
+    else if (!isClearingLines && keyPressed->code == keyRotateCCW) {
+    // Counter-clockwise rotation (3x clockwise)
     currentPiece.rotate(boardGrid, currentPiecePos);
     currentPiece.rotate(boardGrid, currentPiecePos);
     currentPiece.rotate(boardGrid, currentPiecePos);
-    }
-    else if (!isClearingLines && keyPressed->code == sf::Keyboard::Key::Right) {
+    } else if (!isClearingLines && keyPressed->code == keyRotateCW) {
     currentPiece.rotate(boardGrid, currentPiecePos);
     }
     }
+    break;
     }
     }
     if (const auto* keyReleased = event->getIfsf::Event::KeyReleased()) {
-    if (keyReleased->code == sf::Keyboard::Key::A) {
-    leftHeld = false;
-    }
-    else if (keyReleased->code == sf::Keyboard::Key::D) {
-    rightHeld = false;
-    }
-    else if (keyReleased->code == sf::Keyboard::Key::Space) {
-    spaceHeld = false;
+    if (keyReleased->code == keyMoveLeft) leftHeld = false;
+    else if (keyReleased->code == keyMoveRight) rightHeld = false;
+    else if (keyReleased->code == keySoftDrop) spaceHeld = false;
     }
     }
-    }
-    }
-    // --- GAMEPLAY UPDATES ---
-    if (currentState == GameState::PLAYING && window.hasFocus() && !isPaused) {
+    };
+    // --- 2. GAMEPLAY LOGIC ---
+    auto updateGameplay = [&](float dt) {
+    if (currentState != GameState::PLAYING || !window.hasFocus() || isPaused) return;
+    // Handle line clear animation
     if (isClearingLines) {
-    lineClearTimer += timeDelta;
+    if (!showAnimations) {
+    finalizeLineClear();
+    return;
+    }
+    lineClearTimer += dt;
     while (lineClearTimer >= CLEAR_STEP_DELAY && isClearingLines) {
     lineClearTimer -= CLEAR_STEP_DELAY;
     if (clearStep < GRID_WIDTH / 2) {
@@ -568,60 +690,31 @@ int main()
     }
     clearStep++;
     } else {
-    int linesCleared = static_cast(clearingRows.size());
-    collapseLines(boardGrid, clearingRows);
-    totalLinesCleared += linesCleared;
-    if (linesCleared == 1) {
-    score += 40 * (level + 1);
-    } else if (linesCleared == 2) {
-    score += 100 * (level + 1);
-    } else if (linesCleared == 3) {
-    score += 300 * (level + 1);
-    } else if (linesCleared == 4) {
-    score += 1200 * (level + 1);
-    }
-    int calculatedLevel = totalLinesCleared / 10;
-    if (calculatedLevel > startingLevel) {
-    level = calculatedLevel;
-    if (level > 29) {
-    dropSpeed = 1.f / 60.f;
-    } else {
-    dropSpeed = *std::next(dropSpeeds.begin(), level);
+    finalizeLineClear();
     }
     }
-    scoreValueText.setString(std::to_string(score));
-    levelValueText.setString(std::to_string(level));
-    linesValueText.setString(std::to_string(totalLinesCleared));
-    clearingRows.clear();
-    isClearingLines = false;
-    dropTimer = 0.f;
-    lockTimer = 0.f;
-    spawnNextAndCheckGameOver();
+    return;
     }
-    }
-    }
-    else {
-    dropTimer += timeDelta;
-    updateInput(timeDelta, currentPiecePos, currentPiece, boardGrid);
-    float currentDropSpeed = dropSpeed;
-    if (spaceHeld && SOFT_DROP_SPEED < dropSpeed) {
-    currentDropSpeed = SOFT_DROP_SPEED;
-    }
+    // Handle active piece movement and gravity
+    dropTimer += dt;
+    updateInput(dt, currentPiecePos, currentPiece, boardGrid);
+    float currentDropSpeed = (spaceHeld && SOFT_DROP_SPEED < dropSpeed) ? SOFT_DROP_SPEED : dropSpeed;
     sf::Vector2i belowPos = currentPiecePos + sf::Vector2i(0, 1);
-    bool isGrounded = checkCollision(currentPiece, belowPos, boardGrid);
-    if (isGrounded) {
-    lockTimer += timeDelta;
+    if (checkCollision(currentPiece, belowPos, boardGrid)) {
+    lockTimer += dt;
     dropTimer = 0.f;
     if (lockTimer >= currentDropSpeed) {
     lockPieceToGrid(currentPiece, currentPiecePos, boardGrid);
     lockTimer = 0.f;
     clearingRows = findFullLines(boardGrid);
     if (!clearingRows.empty()) {
+    if (showAnimations) {
     isClearingLines = true;
     lineClearTimer = 0.f;
     clearStep = 0;
-    if (clearingRows.size() == 4) {
-    flashTime = flashTimer;
+    if (clearingRows.size() == 4) flashTime = flashTimer;
+    } else {
+    finalizeLineClear();
     }
     } else {
     spawnNextAndCheckGameOver();
@@ -638,9 +731,9 @@ int main()
     dropTimer = 0.f;
     }
     }
-    }
-    }
-    // --- RENDER EVERYTHING ---
+    };
+    // --- 3. RENDERING ---
+    auto renderGame = [&](float dt) {
     window.clear(sf::Color::Black);
     window.draw(background);
     if (currentState == GameState::TITLE) {
@@ -648,9 +741,10 @@ int main()
     window.draw(gameTitleText);
     window.draw(levelSelectText);
     window.draw(pressStartText);
+    window.display();
+    return;
     }
-    else {
-    // Draw Playfield & Side Panels (for both PLAYING and GAME_OVER)
+    // Draw Side Panels & Playfield Backdrop
     window.draw(UIwindow);
     window.draw(nextWindow);
     window.draw(playfieldBackdrop);
@@ -660,15 +754,15 @@ int main()
     drawPiece(window, currentPiece, currentPiecePos, tileWidth, tileHeight, startX, startY);
     }
     window.draw(gridLines);
-    } else {
-    resumeOptionText.setString((pauseSelection == 0) ? "> RESUME" : "  RESUME");
-    resumeOptionText.setFillColor((pauseSelection == 0) ? sf::Color::Yellow : sf::Color::White);
-    settingsOptionText.setString((pauseSelection == 1) ? "> SETTINGS" : "  SETTINGS");
-    settingsOptionText.setFillColor((pauseSelection == 1) ? sf::Color::Yellow : sf::Color::White);
-    restartOptionText.setString((pauseSelection == 2) ? "> RESTART" : "  RESTART");
-    restartOptionText.setFillColor((pauseSelection == 2) ? sf::Color::Yellow : sf::Color::White);
-    titleOptionText.setString((pauseSelection == 3) ? "> TITLE" : "  TITLE");
-    titleOptionText.setFillColor((pauseSelection == 3) ? sf::Color::Yellow : sf::Color::White);
+    } else if (!settings) {
+    auto updateMenuOption = [](sf::Text& text, const std::string& label, bool selected) {
+    text.setString((selected ? "> " : "  ") + label);
+    text.setFillColor(selected ? sf::Color::Yellow : sf::Color::White);
+    };
+    updateMenuOption(resumeOptionText, "RESUME", pauseSelection == 0);
+    updateMenuOption(settingsOptionText, "SETTINGS", pauseSelection == 1);
+    updateMenuOption(restartOptionText, "RESTART", pauseSelection == 2);
+    updateMenuOption(titleOptionText, "TITLE", pauseSelection == 3);
     window.draw(pausedTitleText);
     window.draw(resumeOptionText);
     window.draw(settingsOptionText);
@@ -683,34 +777,67 @@ int main()
     window.draw(linesTitleText);
     window.draw(linesValueText);
     window.draw(nextTitleText);
+    // Draw Next Piece Preview
     if (!isPaused) {
     float previewTileW = tileWidth * 0.75f;
     float previewTileH = tileHeight * 0.75f;
     float previewOffsetX = tileWidth * 16.35f;
     float previewOffsetY = tileHeight * 3.5f;
-    if (nextPiece.typeId == 0) {
-    previewOffsetX -= previewTileW * 0.5f;
-    } else if (nextPiece.typeId == 6) {
-    previewOffsetX += previewTileW * 0.5f;
-    }
+    if (nextPiece.typeId == 0) previewOffsetX -= previewTileW * 0.5f;
+    else if (nextPiece.typeId == 6) previewOffsetX += previewTileW * 0.5f;
     drawPiece(window, nextPiece, sf::Vector2i(0, 0), previewTileW, previewTileH, previewOffsetX, previewOffsetY);
     }
-    // Draw Game Over overlay on top of the frozen board
+    // Draw Settings Overlay
+    if (isPaused && settings) {
+    window.draw(settingsWindow);
+    window.draw(settingsTitleText);
+    window.draw(settingsHintText);
+    std::vectorstd::string options = {
+    "AUTO-REPEAT DELAY: < " + std::to_string(static_cast(dasDelayMs)) + " ms >",
+    "AUTO-REPEAT SPEED: < " + std::to_string(static_cast(dasSpeedMs)) + " ms >",
+    std::string("SHOW ANIMATIONS:   < ") + (showAnimations ? "ON" : "OFF") + " >",
+    "MOVE LEFT:         " + ((isRebindingKey && settingsOption == 3) ? "[PRESS KEY]" : keyToString(keyMoveLeft)),
+    "MOVE RIGHT:        " + ((isRebindingKey && settingsOption == 4) ? "[PRESS KEY]" : keyToString(keyMoveRight)),
+    "SOFT DROP:         " + ((isRebindingKey && settingsOption == 5) ? "[PRESS KEY]" : keyToString(keySoftDrop)),
+    "ROTATE CW:         " + ((isRebindingKey && settingsOption == 6) ? "[PRESS KEY]" : keyToString(keyRotateCW)),
+    "ROTATE CCW:        " + ((isRebindingKey && settingsOption == 7) ? "[PRESS KEY]" : keyToString(keyRotateCCW)),
+    "BACK TO PAUSE MENU"
+    };
+    for (size_t i = 0; i < options.size(); ++i) {
+    bool isSelected = (static_cast(i) == settingsOption);
+    settingsItemText.setString((isSelected ? "> " : "  ") + options[i]);
+    settingsItemText.setFillColor(isSelected ? sf::Color::Yellow : sf::Color::White);
+    // Add extra spacing before the final "BACK" button
+    float yOffset = (i == 8) ? (tileHeight * 14.8f) : (tileHeight * (4.8f + i * 1.15f));
+    settingsItemText.setPosition({tileWidth * 4.2f, yOffset});
+    window.draw(settingsItemText);
+    }
+    }
+    // Draw Game Over Overlay
     if (currentState == GameState::GAME_OVER) {
     window.draw(titleBackdrop);
     window.draw(gameOverTitleText);
     window.draw(finalScoreText);
     window.draw(returnTitleText);
     }
-    if (flashTime > 0.f) {
+    // Draw Tetris 4-Line Flash Overlay
+    if (flashTime > 0.f && showAnimations) {
     int remainingFrames = static_cast(flashTime / (1.f / 60.f));
     if (remainingFrames % 4 < 2) {
-    window.clear(sf::Color::White);
+    sf::RectangleShape flashOverlay({static_cast(screenWidth), static_cast(screenHeight)});
+    flashOverlay.setFillColor(sf::Color(255, 255, 255, 160));
+    window.draw(flashOverlay);
     }
-    flashTime -= timeDelta;
-    }
+    flashTime -= dt;
     }
     window.display();
+    };
+    // --- MAIN LOOP ---
+    while (window.isOpen()) {
+    float timeDelta = gameClock.restart().asSeconds();
+    handleEvents();
+    updateGameplay(timeDelta);
+    renderGame(timeDelta);
     }
     return 0;
     }
