@@ -1,0 +1,287 @@
+{
+    "games": [
+        {
+            "endingLevel": 10,
+            "gameType": 0,
+            "linesCleared": 101,
+            "points": 46529,
+            "startingLevel": 3
+        },
+        {
+            "endingLevel": 3,
+            "gameType": 0,
+            "linesCleared": 1,
+            "points": 712,
+            "startingLevel": 3
+        },
+        {
+            "endingLevel": 3,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 228,
+            "startingLevel": 3
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 46,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 1,
+            "gameType": 0,
+            "linesCleared": 2,
+            "points": 648,
+            "startingLevel": 1
+        },
+        {
+            "endingLevel": 0,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 0
+        },
+        {
+            "endingLevel": 0,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 0
+        },
+        {
+            "endingLevel": 0,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 490,
+            "startingLevel": 0
+        },
+        {
+            "endingLevel": 5,
+            "gameType": 1,
+            "linesCleared": 33,
+            "points": 32361,
+            "startingLevel": 5
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 1,
+            "linesCleared": 1,
+            "points": 1325,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 28,
+            "gameType": 1,
+            "linesCleared": 0,
+            "points": 129,
+            "startingLevel": 28
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 1,
+            "linesCleared": 1,
+            "points": 1914,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 27,
+            "gameType": 1,
+            "linesCleared": 83,
+            "points": 580268,
+            "startingLevel": 27
+        },
+        {
+            "endingLevel": 147,
+            "gameType": 1,
+            "linesCleared": 1473,
+            "points": 4920662,
+            "startingLevel": 6
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 1,
+            "linesCleared": 24,
+            "points": 144390,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 17,
+            "gameType": 1,
+            "linesCleared": 177,
+            "points": 272082,
+            "startingLevel": 0
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 1,
+            "linesCleared": 82,
+            "points": 307538,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 1,
+            "linesCleared": 5,
+            "points": 39012,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 1,
+            "linesCleared": 272,
+            "points": 1375152,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 28,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 28
+        },
+        {
+            "endingLevel": 28,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 28
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 5,
+            "points": 3800,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 3,
+            "points": 2280,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 14,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 14
+        },
+        {
+            "endingLevel": 9,
+            "gameType": 0,
+            "linesCleared": 6,
+            "points": 13088,
+            "startingLevel": 9
+        },
+        {
+            "endingLevel": 30,
+            "gameType": 1,
+            "linesCleared": 66,
+            "points": 291326,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 54,
+            "gameType": 1,
+            "linesCleared": 543,
+            "points": 1637102,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 35,
+            "gameType": 1,
+            "linesCleared": 355,
+            "points": 1692660,
+            "startingLevel": 30
+        },
+        {
+            "endingLevel": 18293,
+            "gameType": 1,
+            "linesCleared": 182934,
+            "points": -1234687554,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 6,
+            "points": 4940,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 5,
+            "points": 4180,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 0,
+            "points": 0,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 1,
+            "points": 760,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 18,
+            "gameType": 0,
+            "linesCleared": 1,
+            "points": 760,
+            "startingLevel": 18
+        },
+        {
+            "endingLevel": 2,
+            "gameType": 0,
+            "linesCleared": 29,
+            "points": 4398,
+            "startingLevel": 0
+        }
+    ],
+    "highScore": 46529,
+    "totalGamesPlayed": 40,
+    "totalLinesCleared": 186209
+}
